@@ -10,18 +10,6 @@ from .forms import *
 def redirect_login(request):
     return redirect('Login')
 
-# def user_login(request):
-#     if request.method == 'GET':
-#         form = LoginForm()
-#         return render(request, 'login.html', {'form': form})
-#     else:
-#         form = LoginForm(request, data=request.POST)
-#         if form.is_valid():
-#             user = form.get_user()
-#             login(request, user)
-#             return redirect('dashboard')
-#         return HttpResponse("ERRO")
-
 def user_logout(request):
     logout(request)
     return redirect('Login')
@@ -48,7 +36,8 @@ def user_login(request):
 def dashboard(request):
     if not request.user.is_authenticated:
         return redirect('Login')
-    return render(request, 'dashboard.html')
+    # return render(request, 'dashboard.html')
+    return HttpResponse("HOME PAGE !!!")
 
 def register(request):
     if request.method == 'POST':
